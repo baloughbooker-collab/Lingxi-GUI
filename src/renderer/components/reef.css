@@ -1,0 +1,83 @@
+/* Leave the waterline transparent so the silhouette floats directly on Windows. */
+.lingxi-stage .top-pill.island-rest {
+  width:164px; min-width:164px; height:78px; padding:0; gap:0; border:0;
+  background:none; box-shadow:none; backdrop-filter:none; overflow:visible;
+  transition:none;
+}
+.lingxi-stage .island-rest:is(.top-pill)::before,
+.lingxi-stage .island-rest:is(.top-pill)::after,
+.island-rest :is(canvas,.top-pill-text,.top-pill-hotkey){display:none!important}
+.lingxi-stage .island-rest .top-pill-mic{
+  width:151px;height:78px;display:grid;place-items:center;cursor:pointer;
+  background:none;transform:none;overflow:visible;
+}
+.island-dolphin{
+  width:151px;height:78px;pointer-events:none;
+  filter:drop-shadow(0 2px 2px #09394a38);
+}
+.lingxi-stage .island-rest .top-pill-chevron{
+ position:absolute;right:0;bottom:7px;width:21px;height:21px;
+ display:grid;place-items:center;background:#114459e0;color:white;font-size:12px;
+ border:1px solid #d8fff8af;border-radius:50%;cursor:pointer;
+}
+.lingxi-stage .island-card:not(.island-minimal){
+ --base:.73;gap:8px;max-height:488px;
+ width:430px;padding:10px 14px 13px;border-radius:21px;
+ background:
+ radial-gradient(ellipse at 86% 10%,#b7ece985,transparent 48%),
+ radial-gradient(ellipse at 6% 35%,#ffe4c673,transparent 52%),
+ linear-gradient(130deg,#effbf9da,#e1f4f4ae);
+ transform-origin:50% 0;
+}
+.lingxi-stage .island-card.settings-open,.lingxi-stage .island-card.decision-open{width:506px}
+.lingxi-stage .island-card .transcript-main{
+ min-height:48px;max-height:205px;flex:0 1 auto;overflow-y:auto;
+ padding:8px 12px;border-radius:13px;line-height:1.6;
+}
+.lingxi-stage .transcript-main .transcript-line{
+ display:flex;align-items:baseline;gap:8px;margin:0;padding:4px 0;font-size:13px;
+}
+.lingxi-stage .transcript-main .transcript-speaker{
+ font-size:12px;min-width:26px;max-width:80px;flex:none;margin:0;overflow-wrap:anywhere;color:#155542;
+}
+.lingxi-stage .transcript-main .chat-content{min-width:0;flex:1;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ink)}
+.lingxi-stage .transcript-main .system .chat-content,.empty-chat{font-size:12px;color:var(--ink-subtle)}
+.lingxi-stage .transcript-main .transcript-time{order:3;flex:none;font-size:11px;margin:0}
+.lingxi-stage .island-header{gap:4px}
+.lingxi-stage .island-title-group{min-width:0;flex:1;gap:9px}
+.island-project{display:flex;min-width:0;align-items:center;gap:6px;font-size:13px}
+.island-project svg,.lingxi-stage .island-title-group .state-badge{flex:none}
+.island-project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lingxi-stage .island-header-actions{gap:1px}
+.lingxi-stage .island-latest{background:none;box-shadow:none;border:0;border-radius:0;min-height:29px;gap:5px;padding:0 2px;flex:none}
+.lingxi-stage .island-latest div{display:flex;align-items:center;gap:8px}
+.lingxi-stage .island-latest small{flex:none}
+.lingxi-stage .island-latest b{margin:0;font-size:12px}
+.lingxi-stage .island-card .island-latest .float-chip{font-size:12px;padding:5px 7px;border-radius:8px}
+.lingxi-stage .island-card .voice-controls .voice-seg-btn{padding:6px 9px}
+.lingxi-stage .island-card .voice-controls :is(.primary-btn,.secondary-btn){height:34px;padding:0 12px;font-size:12px}
+.island-rest .top-pill-mic:after{display:none}
+.reef-tools{display:flex;align-items:center;gap:2px;flex:none}
+.reef-tools button{
+ display:grid;place-items:center;width:30px;height:30px;padding:0;
+ background:transparent;border:0;box-shadow:none;color:var(--ink);cursor:pointer;
+}
+.reef-tools button:is(:hover,:focus-visible){background:radial-gradient(ellipse closest-side,#ffffffbc,transparent);transform:translateY(-1px);color:#00564b}
+.reef-tools button:focus-visible{border-radius:12px}
+.reef-tools svg{width:21px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.reef-tools circle{fill:#ddf3ed}
+.reef-tools .reef-point{stroke:none;fill:#cd6336}
+.reef-tools .reef-bar{transform-origin:50% 50%;stroke-width:2.8;animation:levels 1.3s ease-in-out infinite alternate}
+.reef-bar:nth-child(odd){stroke:#c5643c}
+.reef-tools [aria-pressed=false]:not(:hover) .reef-bar{animation:none;transform:scaleY(.55)}
+.reef-tools button:hover .reef-type{animation:typing 2.6s ease-in-out infinite}
+.reef-tools button:hover .reef-scan{animation:scan 3.2s ease-in-out infinite}
+.reef-tools button:hover .reef-switch{animation:shift 4.6s ease-in-out infinite}
+@keyframes levels{0%,100%{transform:scaleY(.42)}45%{transform:scaleY(1.1)}70%{transform:scaleY(.75)}}
+@keyframes typing{0%,38%,100%{transform:none}19%{transform:translateY(-4px);fill:#935028}}
+@keyframes scan{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
+@keyframes shift{0%,15%,100%{transform:none}45%,65%{transform:translateX(-14px)}}
+@media(prefers-reduced-motion:reduce){
+ .lingxi-stage :is(.island-dolphin,.reef-tools *){animation:none!important;transition:none!important}
+ .lingxi-stage .top-pill.island-rest{animation:none}
+}

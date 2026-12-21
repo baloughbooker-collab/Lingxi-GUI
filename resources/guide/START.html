@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lingxi-GUI（灵犀）· 安装与第一次使用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152c45;background:#f2f6fa;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:920px;background:white;margin:auto;padding:4% 6%}header{padding:24px 0;border-top:5px solid #1264af}strong,h2,a{color:#10589a}a{margin-right:15px}h1{font-size:clamp(26px,4vw,40px);margin:6px 0;line-height:1.4}h2{font-size:22px;border-top:1px solid #d8e4ef;padding-top:18px;margin-top:32px}p,li{margin:9px 0}aside{padding:14px 18px;border-left:4px solid #2b85bd;background:#eef6fc}code,kbd{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;background:#edf3f9;padding:2px 5px;border-radius:4px}nav{margin-top:16px}dt{font-weight:bold;margin-top:15px}dd{margin-left:0;color:#344f69}small{color:#526981}ol{padding-left:24px}@media print{main{padding:0}nav{display:none}h2,dt{break-after:avoid}}
+</style><main>
+<header><strong>Lingxi-GUI（灵犀）　/　开源 Windows 语音 GUI 个人助理　·　0.5.0-beta.1</strong>
+<h1>动口不动手，实时看屏、跨应用干活、随时可打断</h1>
+<p>对标 Skydive 体验的 Windows 桌面个人助理——不是专门写代码的工具，日常办公与电脑操作都能说话或打字指挥。安装后可以直接看本地看板；要开口让灵犀干活，先填自己的百炼密钥，声纹可以以后再录。</p>
+<nav><a href="#setup">安装</a><a href="#cloud">接通语音</a><a href="#owner">本人声纹</a><a href="#models">模型分工</a><a href="#help">排查问题</a></nav></header>
+<aside><b>第一次用，先试“打开计算器”。</b> 这条指令不需要编程工具。请先关闭敏感窗口，桌面操作可能直接执行。云端会话会发送声音和相关内容，可能计费。</aside>
+<h2 id="setup">01　安装和找到灵犀</h2>
+<ol><li>使用 Windows 10 或 11 的 64 位电脑。解压交付包，找到 <code>Lingxi-AGI-0.5.0-beta.1-setup.exe</code>。不用另装 Node.js、Python、Git，也不用下载模型。</li>
+<li>这是未签名的内部测试包，暂勿转发。从可信来源核对安装器 SHA-256 与随附校验值。若出现来源不明的提示或校验不符，停止安装。</li>
+<li>如果已安装旧版或正在用日用版，先停下。安装向导可能直接升级旧版，多个版本也可能共用配置和声纹。请在独立测试电脑上体验。</li>
+<li>新电脑双击安装器，选仅为自己安装，按向导完成。打开「Lingxi AGI」，在屏幕顶部或系统托盘找到灵犀。可跳过环境体检，按 <kbd>Alt + Shift + B</kbd> 看本地看板。托盘右键可重新打开本说明或退出。</li></ol>
+<h2 id="cloud">02　接通实时语音</h2>
+<ol><li>在 Windows 隐私设置里允许桌面应用访问麦克风，确认选中了正确的输入设备。</li>
+<li>从<a href="https://bailian.console.aliyun.com/">阿里云百炼控制台</a>取得自己的 API Key，确认对应业务空间有实时模型权限及额度。不要把密钥发给别人或填进说明文件。</li>
+<li>展开顶部灵犀条，点「设置」，把密钥填入 <b>DashScope API Key</b>。保持实时模型 <code>qwen3.8-omni-flash-realtime</code> 和音色 <code>Tina</code>。默认北京通用端点，Workspace ID 和自定义 Endpoint 均留空。若账号要求专属空间，仅填写自己的业务空间 ID。</li>
+<li>点「测试连通」，成功后点「保存配置」。按 <kbd>Alt + Shift + Space</kbd> 开始对话，试说“打开计算器”。挂断后，等灵犀回到待机，再说“灵犀”试唤醒。说“停”可尝试打断播报，说“挂断”结束会话，也可用托盘菜单挂断。</li></ol>
+<p>按默认配置，静默超时为 25 秒。实时语音累计用量默认上限为 400 万 Token。累计达到 360 万 Token（90%）时预警暂停。可在设置中调整，实际费用和账号额度以阿里云百炼为准。没有 Key 时仍可打开本地看板，离线唤醒不能代替云端对话。</p>
+<h2 id="owner">03　可选：让灵犀识别本人的声音</h2>
+<p><b>现在不方便讲话？直接跳过。</b> 安装包带通用识别模型，不含任何人的声纹。没有档案时，附近其他人也可能唤醒灵犀。</p>
+<ol><li>先等手头任务完成，从系统托盘右键「退出灵犀」。在 Windows 开始菜单搜索「灵犀 - 声纹录入」。也可在安装目录的 PowerShell 运行 <code>&amp; '.\Lingxi AGI.exe' --enroll-owner</code>。</li>
+<li>找个安静位置，按平时距离说话。点击「开始录音」，看到正在录音再念屏幕上的句子。共录八段。先读两句日常短句，再按提示把“灵犀”“停”“停一下”各录两次。需要时点「重录上一段」。</li>
+<li>最后点击「加密保存声纹」。成功后关闭向导，重新打开灵犀，看状态是否出现「本人声纹」。录入在本机完成，不保存原始录音。保存前关闭窗口即可取消。</li></ol>
+<p>声纹只能辅助判断，无法保证排除所有其他人。已有档案时向导拒绝覆盖。「声纹异常」会暂停唤醒和口头叫停，先使用手动方式。检查是否仍为原 Windows 账户，切勿复制别人的档案或只删除保护标记。确需重新录入时，在退出程序后将自己的 <code>%LOCALAPPDATA%\Lingxi\OwnerVoice</code> 整个目录移到安全备份位置，直接启动录入向导，完成后再打开主程序。移走档案会解除原有的本人限制。</p>
+<h2 id="models">04　各个模型负责什么</h2>
+<dl>
+<dt>本机 · Sherpa-ONNX Zipformer KWS</dt><dd>待机听“灵犀”，配合词表检测停止、挂断等短口令。10 个 ONNX 文件包含编码器、解码器、连接器和不同规格的变体，不是十个聊天模型。无需云端密钥进行关键词检测。</dd>
+<dt>本机 · 3D-Speaker ERes2Net</dt><dd>从声音提取特征，与当前 Windows 用户录入的档案比较，用于辅助判断谁在说话。它不负责把语音转文字。</dd>
+<dt>本机 · Conv-TasNet</dt><dd>本人声纹就绪后辅助分离重叠说话声，减轻其他人声干扰。无需另填 Key，不保证所有嘈杂环境都能分清。</dd>
+<dt>云端 · 千问 Omni Flash 实时语音与 Tina</dt><dd>负责在线听说、理解需求和生成回应。Tina 是音色。语音会话内的 <code>qwen3-asr-flash-realtime</code> 负责输入转写，供字幕及指令使用。</dd>
+<dt>云端 · qwen-plus</dt><dd>配置百炼密钥后，任务收尾可提交摘要相关材料，提炼任务卡点，可能另计用量。不可用时退回本地记录。</dd>
+<dt>选装 · 文字测试网关及编程工具</dt><dd><code>auto/glm-5.3-flash</code> 是文字测试网关的模型标识。默认连接本机 3425 端口，安装器不附带网关，网关可能转发到云端。需要改代码时再安装并登录 Codex 或 Antigravity，授权项目目录。DSH 和浏览器扩展按需使用。</dd></dl>
+<h2 id="help">05　卡住时从这里查</h2>
+<dl><dt>找不到窗口</dt><dd>看系统托盘隐藏图标，右键展开灵动岛，或按 Alt + Shift + B。确认没有其他版本在运行。</dd>
+<dt>语音测试不通过</dt><dd>先核对网络、账号地域、业务空间、模型权限和额度。更换 Key 前先检查是否误填了自定义 Endpoint。不要把错误页面中带密钥的内容发出去。</dd>
+<dt>快捷键可以对话，但喊名字没反应</dt><dd>先挂断，检查麦克风权限、当前输入设备和「KWS」「本人声纹」「声纹异常」状态。若显示 KWS 异常，核对本地资源，切勿自行替换模型。</dd>
+<dt>不希望继续监听</dt><dd>从托盘退出灵犀，或关闭 Windows 的桌面麦克风权限。卸载通过 Windows「设置 → 应用」完成，本地记录默认保留。</dd></dl>
+<p>请 AI 帮忙时，只发随附的 <a href="AI-HELP.md">AI-HELP.md</a>与<a href="MODELS.json">MODELS.json</a>，另写明在哪一步遇到什么提示。不要上传配置、声纹、聊天、截图原件或密钥。</p>
+</main></html>

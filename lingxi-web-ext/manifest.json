@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Lingxi Fast Web (灵犀极速网页桥)",
+  "version": "2.0.0",
+  "description": "Local-only ultra-fast DOM bridge for Lingxi Voice GUI. No external network requests.",
+  "permissions": ["tabs", "activeTab", "scripting", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

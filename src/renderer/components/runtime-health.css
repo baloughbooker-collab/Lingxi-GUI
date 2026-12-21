@@ -1,0 +1,202 @@
+/* T-35 运行状态：沿用工作台浅色令牌，只加一层克制边框，不抢任务与成果的位置。 */
+.rh {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface-1);
+  color: var(--ink);
+}
+.rh.is-attention {
+  border-color: #d9c3a4;
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+.rh-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rh-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.rh-head h2 svg {
+  color: var(--ink-subtle);
+}
+.rh-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.rh-pill.rh-fresh {
+  border-color: #bcdccc;
+  background: #eef8f2;
+  color: var(--success);
+}
+/* 有风险时不能顶着「未见风险」的绿标：与 partial 同用琥珀色。 */
+.rh.is-attention .rh-pill.rh-fresh {
+  border-color: #e2cba6;
+  background: #fdf6e9;
+  color: var(--warn);
+}
+.rh-pill.rh-partial,
+.rh-pill.rh-stale,
+.rh-pill.rh-clock {
+  border-color: #e2cba6;
+  background: #fdf6e9;
+  color: var(--warn);
+}
+.rh-pill.rh-missing,
+.rh-pill.rh-unreadable,
+.rh-pill.rh-oversize,
+.rh-pill.rh-error {
+  border-color: #e6c1bb;
+  background: #fdf0ee;
+  color: var(--danger);
+}
+.rh-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.rh-refresh:hover:not(:disabled) {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+.rh-refresh:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.rh-refresh .is-spin {
+  animation: rh-spin 900ms linear infinite;
+}
+@keyframes rh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rh-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-subtle);
+  cursor: pointer;
+}
+.rh-toggle input {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.rh-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.rh-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.rh-caption {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--ink-muted);
+}
+.rh-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 8px;
+}
+.rh-counts div {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.rh-counts div.is-hot {
+  border-color: #e2cba6;
+  background: #fdf6e9;
+}
+.rh-counts b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.rh-counts span {
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+.rh-quota {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.rh-quota b {
+  color: var(--ink);
+}
+.rh-quota .is-hot b {
+  color: var(--warn);
+}
+.rh-scope {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+}
+.rh-scope div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.rh-scope b {
+  color: var(--ink-muted);
+  font-weight: 620;
+}
+.rh-scope span {
+  padding: 1px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-subtle);
+}
+.rh-foot {
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+/* 导航上的低干扰标记：一个点，不加数字、不改行高。 */
+.studio .studio-rail nav button .studio-health-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--warn);
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rh-refresh .is-spin {
+    animation: none;
+  }
+}

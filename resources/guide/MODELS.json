@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "product": "Lingxi-GUI（灵犀）",
+  "version": "0.5.0-beta.1",
+  "purpose": "本机打包默认值及诊断索引，非可导入配置。请勿填入真实密钥。",
+  "platform": "Windows x64",
+  "pathsRelativeTo": "resources",
+  "profiles": {
+    "settings": "%APPDATA%\\lingxi-agi\\config.json",
+    "owner": "%LOCALAPPDATA%\\Lingxi\\OwnerVoice",
+    "ownerFiles": [
+      "owner.bin",
+      "owner.required"
+    ],
+    "overwrite": false
+  },
+  "local": {
+    "wake": {
+      "directory": "models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20",
+      "weights": 10,
+      "files": [
+        "tokens.txt",
+        "keywords.txt",
+        "hangup.txt",
+        "stop-short.txt",
+        "stop-words.txt"
+      ],
+      "hashes": "licenses/kws-hashes.json",
+      "purpose": "本机监听灵犀、停止和挂断等关键词；10 个文件是模型组件及变体"
+    },
+    "owner": {
+      "file": "voice/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx",
+      "sha256": "f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498",
+      "purpose": "本机核对说话人，首次自愿单独录入，8 段",
+      "enrollmentArg": "--enroll-owner"
+    },
+    "separation": {
+      "file": "models/dialogue/convtasnet_16k.onnx",
+      "sha256": "22185d8e13bf5251c0eeab09e52099ac76c063cd9a5e5df1f5c242f535f6f151",
+      "purpose": "本人声纹就绪时辅助分离重叠说话声"
+    }
+  },
+  "defaults": {
+    "dashscopeApiKey": "",
+    "dashscopeWorkspaceId": "",
+    "realtimeEndpoint": "",
+    "realtimeModel": "qwen3.8-omni-flash-realtime",
+    "voice": "Tina",
+    "wakeWordHotkey": "Alt+Shift+Space",
+    "silenceTimeoutSec": 25,
+    "voiceTokenLimit": 4000000,
+    "textTestEndpoint": "http://127.0.0.1:3425/v1/chat/completions",
+    "textTestModel": "auto/glm-5.3-flash",
+    "textTestApiKey": ""
+  },
+  "cloud": {
+    "provider": "阿里云百炼 DashScope",
+    "realtime": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime?model=qwen3.8-omni-flash-realtime",
+    "transcription": "qwen3-asr-flash-realtime",
+    "taskSummary": "qwen-plus",
+    "taskEndpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "requiresOwnKey": true,
+    "mayIncurCharges": true
+  },
+  "textTest": "可选本机网关，服务未内置，网关可能转发到云端",
+  "noPrivateData": [
+    "API keys",
+    "voice profiles",
+    "raw recordings",
+    "chat or project histories"
+  ]
+}

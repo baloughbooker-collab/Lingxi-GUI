@@ -1,0 +1,446 @@
+/* Frosted jade — one light surface and one ink accent. */
+.lingxi-stage .liquid-glass {
+  color-scheme: light;
+  --ink: #122e2a;
+  --ink-muted: #264e46;
+  --ink-subtle: #405f59;
+  --ink-tertiary: #4d6b63;
+  --primary: #105e4b;
+  --primary-hover: #074637;
+  --on-primary: white;
+  --success: #11604c;
+  --danger: #943531;
+  --warn: #945006;
+  --hairline: #163c321c;
+  --hairline-strong: #163c3238;
+  --surface-1: #f7fcfa;
+  --surface-2: #eaf1ee;
+  --surface-3: #d9e8e1;
+  --surface-4: #ceded7;
+  --base: 0.77;
+  background:
+    radial-gradient(ellipse 55% 90% at var(--light, 18%) -25%, #ffffffd9, transparent),
+    radial-gradient(ellipse 65% 83% at 98% 4%, #c7ebe575, transparent),
+    radial-gradient(ellipse 55% 62% at 84% 89%, #fbedd56b, transparent),
+    linear-gradient(125deg, rgba(246, 252, 249, var(--base)), rgba(230, 244, 239, var(--base)));
+  color: var(--ink);
+  border: 1px solid #ffffffce;
+  border-bottom-color: #ecfaf6a1;
+  backdrop-filter: blur(30px) saturate(148%);
+  box-shadow:
+    0 15px 38px -14px #0e342e42,
+    0 3px 9px -2px #17342d22,
+    inset 0 1px 3px #fff,
+    inset 0 -2px 5px #fff9,
+    inset 0 0 0 1px #193d3409;
+}
+.lingxi-stage .liquid-glass::before {
+  content: '';
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 38% 2px at var(--light, 25%) 0, #fff, transparent),
+    radial-gradient(ellipse 38% 2px at 75% 100%, #fff, transparent);
+  box-shadow: inset 1px 0 2px #fff9;
+  animation: none;
+}
+.lingxi-stage :is(.island-card:not(.island-minimal), .lx-pop) {
+  padding: 15px 20px 19px;
+  border-radius: 26px;
+  width: 506px;
+  gap: 13px;
+  animation: pearl-down 0.17s cubic-bezier(0.2, 0.78, 0.23, 1) both;
+}
+.lingxi-stage.retracting .island-card {
+  animation: pearl-up 0.125s ease-out both;
+}
+@keyframes pearl-down {
+  from {
+    opacity: 0.3;
+    transform: translateY(-6px) scale(0.983);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pearl-up {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+}
+.lingxi-stage .liquid-glass button {
+  font-family: inherit;
+  transition:
+    color 0.14s,
+    box-shadow 0.14s,
+    background 0.14s,
+    transform 0.12s;
+}
+.lingxi-stage .liquid-glass button:active {
+  transform: scale(0.97);
+}
+.lingxi-stage .liquid-glass button:focus-visible {
+  outline: 2px solid #1e7965;
+  outline-offset: 2px;
+}
+.lingxi-stage .top-pill {
+  gap: 9px;
+  height: 36px;
+  padding: 0 13px 0 7px;
+  --base: 0.84;
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -1px 2px #fff9,
+    0 4px 13px #183a3328,
+    0 1px 2px #214e4921;
+}
+.lingxi-stage .top-pill-project,
+.lingxi-stage .top-pill-chevron,
+.lingxi-stage .top-pill-sep,
+.lingxi-stage .top-pill-status {
+  color: var(--ink-muted);
+}
+.lingxi-stage :is([role='button'], button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.lingxi-stage .pill-brand {
+  font-size: 13px;
+  margin-right: 6px;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.lingxi-stage .top-pill-hotkey {
+  background: #fff7;
+  color: var(--ink-muted);
+  border-color: #154b3d1c;
+}
+.lingxi-stage .top-pill-mic:has(.lingxi-tile) canvas {
+  visibility: hidden;
+}
+.lingxi-stage .top-pill-mic .lingxi-tile {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+.lingxi-stage .top-pill-mic::after {
+  background: none;
+}
+.lingxi-stage .island-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pearl-name {
+  font-size: 17px;
+  font-weight: 670;
+  letter-spacing: 0.035em;
+  color: var(--ink);
+}
+.lingxi-stage .island-title-group .state-badge {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--ink-subtle);
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.lingxi-stage .state-badge::before {
+  background: #4d9981;
+  box-shadow: 0 0 0 3px #1d947114;
+}
+.lingxi-stage .island-header-actions {
+  display: flex;
+  gap: 4px;
+}
+.lingxi-stage .island-header-actions button {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  color: var(--ink-muted);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.lingxi-stage .island-header-actions button:hover {
+  background: #fff9;
+  color: #074637;
+}
+.lingxi-stage .island-header-actions button.exit:hover {
+  color: var(--danger);
+}
+.lingxi-stage .island-header-actions svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+.lingxi-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  filter: drop-shadow(0 1px 2px #12294940);
+}
+.lingxi-tile img {
+  display: block;
+  pointer-events: none;
+}
+.island-latest {
+  gap: 10px;
+  min-height: 76px;
+  border-radius: 17px;
+  padding: 11px 12px;
+  background: linear-gradient(115deg, #fff9, #ffffff73);
+  border: 1px solid #ffffffa9;
+  box-shadow: 0 1px 2px #1439320c;
+}
+.island-latest .studio-shot {
+  display: block;
+  width: 79px;
+  height: 51px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex: none;
+}
+.island-latest .studio-shot > span {
+  display: none;
+}
+.island-latest small {
+  color: var(--ink-subtle);
+  font-size: 11.5px;
+}
+.island-latest b {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 630;
+  margin-top: 6px;
+}
+.lingxi-stage .float-chip,
+.lingxi-stage .island-latest .float-chip:first-of-type {
+  color: var(--ink-muted);
+  background: #ffffff73;
+  border: 1px solid var(--hairline);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.lingxi-stage .island-latest .float-chip:first-of-type {
+  color: #125e4e;
+  background: #dfefe7;
+  border-color: #163c320a;
+}
+.lingxi-stage .float-chip:is(:hover, .lit),
+.lingxi-stage .island-latest .float-chip:first-of-type:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.lingxi-stage .voice-controls {
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+}
+.lingxi-stage .voice-seg {
+  padding: 3px;
+  background: #274b4110;
+  border: 1px solid #ffffff49;
+  border-radius: 13px;
+}
+.lingxi-stage .voice-seg-btn {
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  padding: 8px 13px;
+  border-radius: 10px;
+}
+.lingxi-stage .voice-seg-btn:is(:hover, .active) {
+  background: #ffffffe0;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #183b2e17;
+}
+.lingxi-stage .voice-controls :is(.primary-btn, .secondary-btn),
+.lingxi-stage .lx-pop button.lx-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 17px;
+  height: 38px;
+  font-size: 13px;
+  border: 1px solid #ffffff42;
+  background: linear-gradient(#196956, #105344);
+  color: white;
+  box-shadow:
+    inset 0 1px 1px #fff2,
+    0 2px 5px #154a3821;
+  border-radius: 13px;
+}
+.lingxi-stage .voice-controls button.primary-btn:hover,
+.lingxi-stage .lx-pop button.lx-primary:hover {
+  background: #074839;
+  color: white;
+}
+
+.lingxi-stage .island-card .transcript-main {
+  color: var(--ink);
+  background: #fff7;
+  border: 1px solid #fff8;
+  line-height: 1.7;
+  border-radius: 16px;
+}
+.lingxi-stage
+  .island-card
+  :is(
+    .transcript-line,
+    .transcript-speaker,
+    .transcript-text,
+    .memory-watermark,
+    .settings-panel,
+    .field-label,
+    .env-item,
+    .speaking-text
+  ) {
+  color: var(--ink-muted);
+}
+.lingxi-stage
+  .island-card
+  :is(.transcript-time, .field-hint, .project-path, .transcript-detach, .transcript-line.system) {
+  color: var(--ink-subtle);
+}
+.lingxi-stage
+  .island-card
+  :is(
+    input,
+    select,
+    textarea,
+    .secondary-btn,
+    .mini-btn,
+    .env-strip,
+    .settings-panel,
+    .project-row,
+    .transcript-detach,
+    .task-banner
+  ) {
+  color: var(--ink);
+  background: #ffffffad;
+  border-color: var(--hairline);
+}
+.lingxi-stage .island-card:not(.settings-open) .env-strip {
+  display: none;
+}
+.lingxi-stage .island-card.settings-open {
+  gap: 8px;
+}
+.lingxi-stage .island-card.settings-open .transcript-main {
+  display: none;
+}
+.lingxi-stage
+  :is(
+    .approval-card,
+    .resume-card,
+    .resume-warn,
+    .decision-key,
+    .approval-body,
+    .resume-body,
+    .task-banner-progress,
+    .error-banner
+  ) {
+  color: #684522;
+  background: #fff5e2;
+}
+.lingxi-stage .lx-pop {
+  width: 448px;
+  padding: 18px 23px 20px;
+}
+.lingxi-stage .lx-pop.lx :is(.lx-title, .lx-label, .lx-foot, .lx-status, .lx-choices span) {
+  color: var(--ink-subtle);
+}
+.lingxi-stage .lx-pop .lx-label {
+  gap: 8px;
+  font-weight: 520;
+}
+.lingxi-stage .lx-pop .lx-label > span:not(.lx-orb) {
+  opacity: 1;
+}
+.lingxi-stage .lx-pop h2 {
+  font-size: 23px;
+  color: var(--ink);
+  margin: 14px 0 3px;
+}
+.lingxi-stage .lx-pop .lx-title {
+  font-size: 13px;
+  margin: 4px 0 18px;
+}
+.lingxi-stage .lx-pop button:not(.lx-primary) {
+  background: #fff7;
+  border: 1px solid #fffb;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 11px;
+}
+.lingxi-stage .lx-pop button.lx-link {
+  background: none;
+  border: 1px solid transparent;
+}
+.lingxi-stage .lx-pop .lx-choices {
+  gap: 12px;
+}
+.lingxi-stage .lx-pop .lx-choices button {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  justify-content: start;
+  text-align: left;
+  padding: 16px 14px;
+  gap: 3px 7px;
+  border-radius: 17px;
+  color: var(--ink);
+  box-shadow: 0 2px 6px #1534270a;
+}
+.lingxi-stage .lx-pop .lx-choices button svg {
+  grid-row: span 2;
+  align-self: center;
+  color: #166957;
+}
+.lingxi-stage .lx-pop .lx-choices b {
+  font-size: 17px;
+}
+.lingxi-stage .lx-pop .lx-choices span {
+  font-size: 12px;
+}
+.lingxi-stage .lx-pop button:not(.lx-primary):hover {
+  color: #105a49;
+  background: white;
+  border-color: #9ccdbc;
+  box-shadow: 0 2px 5px #2143380c;
+}
+.lingxi-stage .lx-pop .lx-foot {
+  border-color: var(--hairline);
+}
+.lingxi-stage .lx-pop .lx-thumb {
+  border: 1px solid #fff9;
+  border-radius: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lingxi-stage :is(.island-card:not(.island-minimal), .lx-pop),
+  .lingxi-stage.retracting .island-card {
+    animation: none;
+  }
+}

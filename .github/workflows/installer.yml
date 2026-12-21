@@ -1,0 +1,48 @@
+name: Windows installer verification
+on:
+  workflow_dispatch:
+    inputs:
+      public_download:
+        description: Download anonymously from the public release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download and verify installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: 616880cfcf118eb4dc009a1e2ff2d13d0e0a1ef58e1dd929890e3b8057644054
+          PUBLIC_DOWNLOAD: ${{ inputs.public_download }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $name = "Lingxi-GUI-$version-setup.exe"
+          if ($env:PUBLIC_DOWNLOAD -eq 'true') {
+            curl.exe -fLsS --retry 3 --retry-all-errors -o $name "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$version/$name"
+          } else {
+            gh release download "v$version" -p $name
+          }
+          if ($LASTEXITCODE -or (Get-FileHash $name).Hash -ne $env:EXPECTED_SHA) { throw 'Installer download or digest failed' }
+          "INSTALLER=$pwd\$name" >> $env:GITHUB_ENV
+      - name: Install, render the application window, reinstall and uninstall
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'LingxiInstall'
+          $exe = Join-Path $dir 'Lingxi AGI.exe'
+          foreach ($pass in 1,2) {
+            $setup = Start-Process -FilePath $env:INSTALLER -ArgumentList "/S /currentuser /D=$dir" -PassThru -Wait
+            if ($setup.ExitCode -ne 0 -or !(Test-Path $exe)) { throw "Install $pass failed: $($setup.ExitCode)" }
+            node scripts/smoke-electron.mjs "--exe=$exe" --expect-no-cli
+            if ($LASTEXITCODE) { throw "Window smoke test failed on pass $pass" }
+          }
+          $remove = Get-ChildItem $dir -Filter 'Uninstall*.exe' | Select-Object -First 1
+          $proc = Start-Process -FilePath $remove.FullName -ArgumentList '/S /currentuser' -PassThru -Wait
+          if ($proc.ExitCode -ne 0 -or (Test-Path $exe)) { throw 'Uninstall failed' }

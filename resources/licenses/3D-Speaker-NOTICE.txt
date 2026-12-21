@@ -1,0 +1,21 @@
+3D-Speaker ERes2Net-Base | 声纹识别模型来源及许可说明
+
+原始模型由 3D-Speaker 项目提供，发布账号为 ModelScope iic。
+https://github.com/modelscope/3D-Speaker
+https://modelscope.cn/models/iic/speech_eres2net_base_sv_zh-cn_3dspeaker_16k
+
+原始模型卡明确标注 Apache License 2.0。灵犀依据该模型许可分发，
+随附完整许可文本见同目录 Apache-2.0.txt。
+https://modelscope.cn/api/v1/models/iic/speech_eres2net_base_sv_zh-cn_3dspeaker_16k/repo?Revision=7664c9e89ef33ecbcafce97a2634a6ae946b7d04&FilePath=README.md
+
+转换和分发
+原始模型为 PyTorch 格式。k2-fsa/sherpa-onnx 发布了 ONNX 转换版，
+并要求按各模型的原始许可核对。灵犀未修改该 ONNX 文件。
+本说明记录灵犀采用的许可依据，不代表上游对转换文件另行出具了授权。
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models
+https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+
+安装位置
+resources/voice/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+SHA-256
+f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498

@@ -1,0 +1,106 @@
+afterPack: scripts/verify-package.cjs
+appId: com.lingxi.agi
+productName: Lingxi AGI
+copyright: Copyright © 2026 Lingxi AGI
+
+directories:
+  output: release
+  buildResources: build
+
+# 只收运行必需的文件：打包后的主进程/预加载/渲染层 + 依赖 + 运行时资源。
+files:
+  - dist/**/*
+  - package.json
+  - '!**/*.map'
+  - '!release/**'
+  - '!src/**'
+  - '!electron/**'
+  - '!docs/**'
+  - '!scripts/**'
+  - '!resources/**'
+  - '!node_modules/.cache/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
+  - '!node_modules/**/{test,tests,__tests__,example,examples,docs,doc}/**'
+  - '!node_modules/**/*.{md,markdown,ts,tsx,map}'
+
+# sherpa-onnx 的 .node/.dll 必须落到 app.asar.unpacked 才能被 require 正常加载
+asarUnpack:
+  - node_modules/playwright-core/**
+  - dist/main/usage.cjs
+  - node_modules/onnxruntime-node/bin/**
+  - node_modules/koffi/build/**
+  - node_modules/sherpa-onnx-node/**
+  - node_modules/sherpa-onnx-win-x64/**
+  - node_modules/sherpa-onnx-*/**
+
+# KWS 模型不进 asar：进程内通过 process.resourcesPath/models 读取
+extraResources:
+  - from: resources/voice
+    to: voice
+    filter:
+      - 3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+  - from: resources/guide
+    to: guide
+    filter:
+      - START.html
+      - MODELS.json
+      - AI-HELP.md
+      - enroll.html
+  - from: THIRD_PARTY_NOTICES.md
+    to: licenses/THIRD_PARTY_NOTICES.md
+  - from: PRIVACY.md
+    to: PRIVACY.md
+  - from: src/renderer/vendor/liquid-glass/LICENSE
+    to: licenses/liquid-glass-LICENSE.txt
+  - from: resources/brand
+    to: brand
+    filter:
+      - "*.png"
+  - from: LICENSE
+    to: licenses/Lingxi-MIT.txt
+  - from: resources/licenses
+    to: licenses
+    filter:
+      - '*.txt'
+      - 'kws-hashes.json'
+  - from: resources/models
+    to: models
+    filter:
+      - 'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/**/*.onnx'
+      - 'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/tokens.txt'
+      - 'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/keywords.txt'
+      - 'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/hangup.txt'
+      - 'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/stop-*.txt'
+      - 'dialogue/convtasnet_16k.onnx'
+      - 'dialogue/NOTICE.txt'
+  - from: lingxi-web-ext
+    to: web-ext
+    filter:
+      - manifest.json
+      - background.js
+      - content.js
+
+win:
+  icon: resources/lingxi.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Lingxi-GUI-${version}-setup.${ext}
+
+nsis:
+  include: scripts/voice-menu.nsh
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  allowElevation: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+
+publish:
+  provider: github
+  owner: baloughbooker-collab
+  repo: Lingxi-GUI

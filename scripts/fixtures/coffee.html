@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>微光咖啡</title><style>
+body{margin:0;background:#f8f2e6;color:#163d32;font:20px/1.8 'Microsoft Yahei UI';padding:5% 8%}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #163d32;padding-bottom:2%}
+h1{font-size:58px;margin:5% 0 0}main{display:flex;align-items:center;justify-content:space-between}
+button{padding:15px 35px;background:#163d32;color:white;font-size:19px;border:0;border-radius:36px}
+svg{width:42%}</style>
+<header><strong>微光咖啡</strong><span>购物袋　<output id="count">0</output></span></header>
+<main><section>秋日限定<h1>桂花拿铁</h1><p>一口桂花香，配绵密奶泡。</p><p>¥ 26</p>
+<button id="add">加入购物袋</button></section>
+<svg viewBox="0 0 300 300"><circle fill="#eec47e" cx="150" cy="150" r="148"/><g fill="#fef9ed" stroke="#153d32" stroke-width="6"><circle cx="213" cy="164" r="33"/><path d="M56 120Q64 238 139 235T220 120Z"/><ellipse cx="138" cy="120" rx="82" ry="24"/><ellipse fill="#865329" cx="138" cy="123" rx="63" ry="15"/><path fill="none" d="M116 89Q134 72 114 59T117 29M156 86Q176 72 155 62T158 33"/></g></svg></main>
+<script>document.querySelector('#add').onclick=()=>document.querySelector('#count').textContent++</script>

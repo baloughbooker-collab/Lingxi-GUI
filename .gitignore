@@ -1,0 +1,82 @@
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+governance.lock.json
+
+# 依赖
+node_modules/
+node_modules/.cache/
+
+# 构建产物
+dist/
+build/
+out/
+target/
+release/
+output/
+*.exe
+*.msi
+*.blockmap
+*.app
+*.dmg
+
+# 日志与缓存
+*.log
+__pycache__/
+.venv/
+venv/
+.DS_Store
+
+# 本地大模型权重（体积大，按需单独下载）
+resources/models/*/*.onnx
+resources/voice/*.onnx
+resources/voice/*.part
+resources/models/*/*.tar.bz2
+
+# 项目内误放入的仓库副本（分享包解压残留）
+lingxi/
+
+# 本机快捷方式：里面存的是这台机器的绝对路径，换台机器就失效
+*.lnk
+
+.agents/skills/**/*.bak
+
+# 本地测试临时目录与大体积快照
+.lx-hand-eye-*/
+.workbuddy-ai/
+calculator-test/
+weiguang-coffee/
+lingxi_snapshot*.md
+lingxi-web-ext/pairing.json
+
+# 内部协作看板、工单与测试报告（保留本地，不上传 GitHub）
+docs/collaboration/*
+!docs/collaboration/health.cjs
+docs/tickets/
+docs/reports/
+docs/lingxi-plan.html
+docs/团队协作模板-灵犀适配版.md
+
+# 本地工具配置、临时产物、日志与个人协作规则（仅保留本地，不上传公开仓库）
+.codex/
+.tmp-*
+ds-bot-token*
+*.bak
+*.jsonl
+AGENTS.md
+.agents/
+docs/MORNING_BRIEF.md
+docs/TEAM_PROTOCOL.md
+docs/DESIGN.md
+docs/media/dihou-qingmou-playback.md
+
+# 本机启动脚本（仅保留本地，不上传公开仓库）
+启动灵犀*.bat
+
+# 本人声纹档案与强制标志（严禁入库）
+owner.bin
+owner.required

@@ -1,0 +1,3 @@
+#!/bin/sh
+# 同一套三场景基线。测试只用隔离桌面和临时文件。
+exec node "$(git rev-parse --show-toplevel)/scripts/test-hand-eye.mjs"

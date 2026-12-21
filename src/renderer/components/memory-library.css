@@ -1,0 +1,63 @@
+.studio .ml-library { padding-top: 13px; }
+.ml-toolbar, .ml-tabs, .ml-find, .ml-find label, .ml-byline, .ml-row, .ml-pinned, .ml-note, .ml-expand {
+  display: flex; align-items: center;
+}
+.ml-toolbar { flex-wrap: wrap; gap: 12px 18px; justify-content: space-between; padding: 6px 0 16px; }
+.ml-tabs { gap: 20px; flex-wrap: wrap; }
+.ml-library button:where(:not(.ml-refresh)) { appearance:none; background:transparent; border:0; color:var(--primary); }
+.studio .ml-tabs button { padding:9px 1px; border-bottom: 2px solid transparent; color: var(--ink-subtle); font-weight: 550; }
+.studio .ml-tabs button:hover, .studio .ml-tabs button[aria-pressed=true] { color: var(--primary); }
+.studio .ml-tabs button[aria-pressed=true] { border-color: var(--primary); font-weight: 650; }
+.ml-tabs small { margin-left: 3px; padding: 1px 6px; background:var(--surface-2); border-radius: 6px; font: 12px 'Segoe UI',sans-serif; font-variant-numeric:tabular-nums; }
+.ml-tabs [aria-pressed=true] small { background:var(--surface-4); }
+.ml-find { gap: 9px; }
+.ml-find label, .ml-find select, .ml-find .ml-refresh {
+  color: var(--ink-muted); border: 1px solid var(--hairline-strong); height: 35px; border-radius: 8px;
+  background: white; padding: 0 10px; font: inherit; font-size: 13px;
+}
+.ml-find label { gap: 7px; min-width: 0; }
+.ml-find select { max-width: 160px; }
+.ml-find label:focus-within { border-color:var(--primary); }
+.ml-find input { background:transparent; border:0; outline:0; font:inherit; color:var(--ink); width:153px; min-width:0; padding:0; }
+.ml-find button { display: grid; place-items:center; padding:0; }
+.ml-find .ml-refresh:hover { background:var(--surface-2); }
+.ml-note { color:var(--ink-subtle); font-size:13px; justify-content:space-between; gap:12px; padding-bottom:16px; }
+.ml-note span { white-space:nowrap; }
+.ml-list { list-style:none; padding: 0; margin: 0; border-top:1px solid var(--hairline); }
+.ml-row { align-items:flex-start; gap:14px; border-bottom:1px solid var(--hairline); padding:16px 2px 17px; }
+.ml-symbol { display:grid; place-items:center; flex:none; border-radius: 10px; width:34px; height:34px; background:#edf2ef; color:#446257; }
+.ml-personal { background:#dff0e8; color:#115c50; }
+.ml-summary { background:#e9eff5; color:#3d6077; }
+.ml-body { flex:1; }
+.ml-byline { gap:5px 12px; color:var(--ink-subtle); font-size:12.5px; flex-wrap:wrap; }
+.ml-byline strong { font-weight:630; color:var(--primary); font-size:13px; overflow-wrap:anywhere; }
+.ml-pinned { gap:4px; color:#875210; }
+.ml-byline time { margin-left:auto; font-size:12px; font-variant-numeric:tabular-nums; }
+.ml-body p { margin:5px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; color:var(--ink); user-select:text; line-height:1.65; }
+.ml-library .ml-expand, .ml-empty button, .ml-library .ml-more { color: var(--primary); font-size:13px; padding:5px 0; gap:3px; }
+.ml-expand[aria-expanded=true] svg { transform:rotate(180deg); }
+.ml-empty { padding:70px 20px; text-align:center; color:var(--ink-subtle); }
+.ml-empty p { margin:10px 0; }
+.ml-more { display:block; margin:16px auto; }
+@media(max-width: 735px) {
+  .ml-tabs { gap:4px 12px; }
+  .ml-find { width:100%; }
+  .ml-find label { flex:1; }
+  .ml-find input { width:100%; }
+  .ml-byline time { margin-left:0; }
+  .ml-row { gap:10px; }
+}
+
+.ml-rule {padding:20px 2px 18px;border-bottom:1px solid var(--hairline);list-style:none;overflow-wrap:anywhere}
+.ml-rule h3 {margin:9px 0 4px;color:var(--ink);font-size:18px;font-weight:630}
+.ml-rule p {margin:0;color:var(--ink);line-height:1.65;font-size:15px;white-space:pre-wrap;user-select:text}
+.ml-rule .ml-seal {color:var(--primary);font-weight:600}
+.ml-rule.ml-off :is(.ml-seal,p) {color:var(--ink-muted)}
+.ml-rule .ml-expand {margin-top:6px}
+.ml-period {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:13px;color:var(--ink-muted)}
+.ml-period .ml-end {margin-left:auto;padding:5px 10px;border:1px solid var(--hairline-strong);background:transparent;color:var(--primary);font:inherit;border-radius:7px;cursor:pointer}
+.ml-period .ml-end:hover {background:var(--hairline)}
+.ml-sources {margin:9px 0 0 2px;border-left:2px solid var(--hairline-strong);padding-left:16px}
+.ml-sources div+div {margin-top:10px}
+.ml-sources span {font-size:12px;color:var(--ink-muted)}
+.ml-sources p {font-size:14px}

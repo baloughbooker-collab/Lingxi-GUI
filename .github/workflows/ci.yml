@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'release/*']
+  pull_request:
+
+jobs:
+  verify:
+    # Match the Microsoft Server 2025 language media used below.
+    runs-on: windows-2025
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Public source, safety and documentation checks
+        run: npm run verify:public
+      - name: Prepare Simplified Chinese font and Windows OCR for DOCX fixtures
+        shell: powershell
+        timeout-minutes: 20
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iso = Join-Path $env:RUNNER_TEMP 'server-2025-languages.iso'
+          # Microsoft Evaluation Center, Languages and Optional Features (build 26100).
+          curl.exe -fsSL --proto '=https' --retry 2 --retry-all-errors --max-time 600 -o $iso 'https://go.microsoft.com/fwlink/?linkid=2273506'
+          if ($LASTEXITCODE) { throw 'Language media download failed' }
+          try {
+            $volume = Mount-DiskImage -ImagePath $iso -PassThru | Get-Volume
+            $source = "$($volume.DriveLetter):\LanguagesAndOptionalFeatures"
+            if (!(Test-Path $source)) { throw 'Language media directory missing' }
+            foreach ($name in 'Language.Basic~~~zh-CN~0.0.1.0', 'Language.Fonts.Hans~~~und-HANS~0.0.1.0', 'Language.OCR~~~zh-CN~0.0.1.0') {
+              Write-Host "Installing $name"
+              Add-WindowsCapability -Online -Name $name -Source $source -LimitAccess
+            }
+          } finally {
+            Dismount-DiskImage -ImagePath $iso
+            Remove-Item -LiteralPath $iso
+          }
+          [void][Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
+          [void][Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]
+          $lang = New-Object Windows.Globalization.Language('zh-Hans-CN')
+          if (![Windows.Media.Ocr.OcrEngine]::IsLanguageSupported($lang)) { throw 'Simplified Chinese OCR unavailable' }
+          if (!(Test-Path "$env:WINDIR\Fonts\msyh.ttc")) { throw 'Microsoft YaHei missing' }
+      - name: Safety guard & task dispatch regression
+        run: npm test
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build (main + renderer)
+        run: npm run build

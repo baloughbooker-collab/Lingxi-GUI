@@ -1,0 +1,11 @@
+Lingxi offline keyword spotting
+Model: sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20
+Source: https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2
+SHA-256: 68447f4fbc67e70eee3a93961f36e81e98f47aef73ce7e7ca00885c6cd3616a6
+License: Apache License 2.0, see Apache-2.0.txt.
+Model license: https://github.com/k2-fsa/sherpa-onnx/issues/3802#issuecomment-6415898531
+Whole model directory: https://github.com/k2-fsa/sherpa-onnx/issues/3802#issuecomment-7663255872
+The ten ONNX files and tokens.txt are unchanged. See kws-hashes.json.
+Lingxi generates keywords.txt for its wake word and adds hangup.txt,
+stop-short.txt and stop-words.txt. Example recordings and en.phone are
+excluded from the desktop installer. No upstream endorsement is implied.

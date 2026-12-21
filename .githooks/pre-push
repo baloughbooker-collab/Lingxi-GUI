@@ -1,0 +1,4 @@
+#!/bin/sh
+# 推送前扫描待推送提交里的密钥；实现在 scripts/secret-prepush.mjs
+# 启用：npm run guard:install      确认是误报时放行：git push --no-verify
+exec node "$(git rev-parse --show-toplevel)/scripts/secret-prepush.mjs" "$@"
